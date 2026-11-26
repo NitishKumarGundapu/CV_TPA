@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795192851.32394 "main.tex" "main.pdf" "main" 1795192852.92597 0
+["pdflatex"] 1795706033.27096 "main.tex" "main.pdf" "main" 1795706034.8916 0
   "/home/nitish/.TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/tcss0800.tfm" 1136768653 1536 16418351df4369b7cef8f784ccb87a85 ""
   "/home/nitish/.TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/tcss0900.tfm" 1136768653 1536 ba0169ee8bc017972775b933313cbbb0 ""
   "/home/nitish/.TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -226,10 +226,10 @@
   "figures/tsne_dino_v3.png" 1795186152.32048 399779 4f1ab51920f9137bde0393841ec6b0ae ""
   "figures/tsne_vit.png" 1795186146.18199 353100 45ed5adc6ed664ae717fc82eac73eb67 ""
   "figures/vit_arch.png" 1795186129.36063 165607 1d60984ce4a46d74e1d13946a12b37d8 ""
-  "main.aux" 1795192852.88799 3915 81fafe1f88badd64665aebd40176826b "pdflatex"
-  "main.nav" 1795192852.8896 2690 5474d22c5ffff884555771824040e220 "pdflatex"
-  "main.out" 1795192851.53977 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1795192845.60847 35385 b249eb6153ab88adf1331fbe9547d15e ""
+  "main.aux" 1795706034.85384 3915 81fafe1f88badd64665aebd40176826b "pdflatex"
+  "main.nav" 1795706034.85543 2690 5474d22c5ffff884555771824040e220 "pdflatex"
+  "main.out" 1795706033.49847 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1795706026.07241 35566 014724390894854ccc920fed5b3dfae5 ""
   (generated)
   "main.aux"
   "main.log"

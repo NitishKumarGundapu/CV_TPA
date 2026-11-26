@@ -36,6 +36,13 @@ for DATASET in "${DATASETS[@]}"; do
     echo "=== DINOv3 / ${DATASET}: methods=${METHODS[*]} epochs=20 batch=32 shots-per-class=${SHOTS_PER_CLASS} ==="
     "${PYTHON[@]}" -m src.dino_v3.main sweep \
         --dataset "${DATASET}" \
+A
+A
+A
+B
+B
+B
+A
         --methods "${METHODS[@]}" \
         --shots-per-class "${SHOTS_PER_CLASS}" \
         --val-fraction 0.2 \

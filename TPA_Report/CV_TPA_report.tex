@@ -158,10 +158,12 @@ Input resolution & $224\times224$ (ViT), $256\times256$ (DINOv3) & $224\times224
 
 Both models expose the same linear-head interface, so the adaptation code is identical apart from the LoRA target module names.
 
-\subsection{Adaptation Strategies}
+\subsection{\textcolor{red}{Adaptation Strategies}}
+\color{red}
 Let $f_\theta$ be the backbone and $h_\phi$ the linear classification head. Figure~\ref{fig:methods} illustrates which parts of the network each strategy touches, and Table~\ref{tab:strategies} reduces the same information to a yes/no matrix: a ``Yes'' marks a group of parameters that the optimizer updates, while ``No'' marks a frozen (or unused) component. Table~\ref{tab:params} then lists the exact parameter budgets.
 
 \begin{table}[!htbp]
+\color{red}
 \caption{Yes/no summary of the five strategies. ``Yes'' marks components that the optimizer updates (NCM computes class prototypes instead); ``No'' marks frozen or unused components. ``Backbone biases'' excludes the classifier head, and parameter ranges span both backbones and datasets.}
 \label{tab:strategies}
 \centering
@@ -202,6 +204,7 @@ and a test image is assigned to
 The similarity scale used for the softmax-style logits is 20.0. NCM needs one forward pass over the training set, no gradients, and no optimizer.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_methods.png}
 \caption{Which parameters move under each adaptation strategy. Blue denotes trainable parameters, grey frozen parameters, orange LoRA adapters, green bias terms, and yellow training-free prototypes. NCM does not use the linear head for classification.}
@@ -209,6 +212,7 @@ The similarity scale used for the softmax-style logits is 20.0. NCM needs one fo
 \end{figure}
 
 \begin{table}[!htbp]
+\color{red}
 \caption{Trainable parameter budget. Percentages are relative to the full backbone-plus-head model for the corresponding dataset.}
 \label{tab:params}
 \centering
@@ -234,6 +238,7 @@ NCM & 0 & 0 & 0 & 0 \\
 \end{tabular}
 \end{table}
 
+\color{black}
 \subsection{Training Configuration}
 Table~\ref{tab:config} lists the shared training configuration. The four trained methods use the same optimizer, learning rate, schedule, batch size, and number of epochs; only the trainable parameter mask differs. NCM has no optimizer and no epochs.
 
@@ -294,8 +299,9 @@ bash run_dino.sh
 Both scripts use \texttt{--shots-per-class 5} for Flowers102 and \texttt{--shots-per-class 10} for Oxford-IIIT Pet. Per-run outputs are written to \texttt{results/vit/<dataset>/<method>/seed\_42/} and \texttt{results/dino\_v3/<dataset>/<method>/seed\_42/}. The aggregation script \texttt{build\_analysis.py} writes summary CSV and Markdown tables plus trade-off plots. Appendix~\ref{app:artifacts} records the complete artifact layout.
 \end{sloppypar}
 
-\section{Results}
+\section{\textcolor{red}{Results}}
 \label{sec:results}
+\color{red}
 
 \subsection{Overall Comparison}
 Tables~\ref{tab:vit_results} and~\ref{tab:dino_results} report the complete results for ViT-B/16 and DINOv3-B/16. Figure~\ref{fig:acc_bars} visualizes top-1 accuracy, and Fig.~\ref{fig:efficiency} shows accuracy against trainable parameters and training time.
@@ -303,6 +309,7 @@ Tables~\ref{tab:vit_results} and~\ref{tab:dino_results} report the complete resu
 On Flowers102, NCM is best for both backbones (98.44\% ViT, 99.71\% DINOv3), but the trained methods are now close: ViT full fine-tuning reaches 96.55\%, LoRA 96.68\%, BitFit 95.22\%, and LP 92.00\%, while DINOv3 full reaches 97.01\%, LoRA 96.39\%, BitFit 95.40\%, and LP 93.72\%. On Pet, NCM again leads (91.48\% ViT, 93.69\% DINOv3). ViT full fine-tuning is the best trained method at 88.10\%, followed by LoRA (86.61\%), BitFit (84.19\%), and LP (81.15\%). DINOv3 full fine-tuning is still the weakest Pet run at 46.59\%, well below its own LoRA (84.80\%), BitFit (79.45\%), and LP (75.90\%). Across all 20 runs, top-1 accuracy ranges from 46.59\% to 99.71\% and top-5 accuracy from 80.67\% to 99.93\%.
 
 \begin{table}[!htbp]
+\color{red}
 \caption{ViT-B/16 results on the held-out test splits. Bold marks the best value in that column for the dataset within this backbone. Params, time, and GPU memory are not ranked.}
 \label{tab:vit_results}
 \centering
@@ -329,6 +336,7 @@ NCM & Pet & \textbf{91.48} & \textbf{99.52} & \textbf{91.85} & \textbf{91.45} & 
 \end{table}
 
 \begin{table}[!htbp]
+\color{red}
 \caption{DINOv3-B/16 results on the held-out test splits. Bold marks the best value in that column for the dataset within this backbone. Params, time, and GPU memory are not ranked.}
 \label{tab:dino_results}
 \centering
@@ -355,6 +363,7 @@ NCM & Pet & \textbf{93.69} & \textbf{99.93} & \textbf{93.66} & \textbf{93.57} & 
 \end{table}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_accuracy_bars.png}
 \caption{Top-1 test accuracy for the five adaptation strategies. Left: Flowers102. Right: Oxford-IIIT Pet. The vertical axis is truncated to make the differences visible.}
@@ -373,6 +382,7 @@ Figures~\ref{fig:loss_vit_flowers}--\ref{fig:loss_dino_pet} show training loss, 
 \textbf{DINOv3 on Pet (Fig.~\ref{fig:loss_dino_pet}).} Full fine-tuning overfits: the training loss falls to 0.156 while the validation loss stays at 1.85, and the best checkpoint is epoch 17. Test accuracy is 46.59\% (validation 50.88\%), far below LoRA (84.80\%), BitFit (79.45\%), and LP (75.90\%). NCM, which never updates the backbone, reaches 93.69\%, so on this dataset the frozen representation remains far more useful than full fine-tuning at this label budget.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_loss_vit_flowers102.png}
 \caption{ViT-B/16 on Flowers102. Each panel shows training loss and validation loss on a logarithmic left axis and validation accuracy on the right axis.}
@@ -380,6 +390,7 @@ Figures~\ref{fig:loss_vit_flowers}--\ref{fig:loss_dino_pet} show training loss, 
 \end{figure}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_loss_vit_oxfordiiitpet.png}
 \caption{ViT-B/16 on Oxford-IIIT Pet. All trained methods select epoch 19; full fine-tuning leads, but the gap to LoRA is only 1.5 points.}
@@ -387,6 +398,7 @@ Figures~\ref{fig:loss_vit_flowers}--\ref{fig:loss_dino_pet} show training loss, 
 \end{figure}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_loss_dino_v3_flowers102.png}
 \caption{DINOv3-B/16 on Flowers102. NCM is omitted because it has no optimization trace; it reaches 99.71\% test accuracy.}
@@ -394,6 +406,7 @@ Figures~\ref{fig:loss_vit_flowers}--\ref{fig:loss_dino_pet} show training loss, 
 \end{figure}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_loss_dino_v3_oxfordiiitpet.png}
 \caption{DINOv3-B/16 on Oxford-IIIT Pet. Full fine-tuning overfits from epoch 17 onward (training loss 0.16 versus validation loss 1.85); LoRA is the best trained method at 84.80\%.}
@@ -404,6 +417,7 @@ Figures~\ref{fig:loss_vit_flowers}--\ref{fig:loss_dino_pet} show training loss, 
 Figure~\ref{fig:efficiency} plots accuracy against trainable parameters and training time. Full fine-tuning costs 254--476\,s and 5.0--7.4\,GB. LP costs 187--267\,s and 0.63--0.71\,GB, LoRA 194--360\,s, and BitFit 168--279\,s. NCM costs 6.6--12.8\,s and 0.62--0.70\,GB. NCM lies on the Pareto frontier for all four dataset--backbone combinations because it is the most accurate method everywhere while training nothing. On Flowers102, DINOv3 NCM reaches 99.71\% in 7.2\,s using 0.70\,GB; on Pet, DINOv3 NCM reaches 93.69\% in 11.4\,s. Among the trained methods, full fine-tuning is the best accuracy on ViT/Pet (88.10\%), but it is still dominated by NCM.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.96\linewidth]{fig_efficiency.png}
 \caption{Accuracy versus trainable parameters (left column) and training time (right column) for Flowers102 (top) and Oxford-IIIT Pet (bottom). NCM is placed at one trainable parameter on the logarithmic axis for visibility.}
@@ -417,6 +431,7 @@ Tables~\ref{tab:vit_results} and~\ref{tab:dino_results} also report macro precis
 Figure~\ref{fig:confusion} shows row-normalized test confusion matrices for four representative configurations. On Flowers102, both NCM panels have an almost clean diagonal (ViT 98.44\%, DINOv3 99.71\%), and the remaining errors are concentrated between visually similar species. On Pet, off-diagonal mass appears from cat/dog and breed confusions. DINOv3 NCM is best (93.69\%), and ViT full fine-tuning reaches 88.10\%; the trained DINOv3 methods trail NCM by 9--21 points, which is why the Pet/DINOv3 panel uses NCM rather than a trained run. Because the matrices are row-normalized, the diagonal is per-class recall, so the colour scale is directly comparable across panels even though the number of classes differs.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.94\linewidth]{fig_confusion.png}
 \caption{Row-normalized test confusion matrices. Top row: Flowers102 with NCM. Bottom row: Oxford-IIIT Pet with ViT full fine-tuning and DINOv3 NCM, the best configuration for each backbone.}
@@ -427,6 +442,7 @@ Figure~\ref{fig:confusion} shows row-normalized test confusion matrices for four
 Figures~\ref{fig:tsne_vit} and~\ref{fig:tsne_dino} compare t-SNE projections of validation CLS embeddings. On Flowers102, both models form visible class clusters even in the frozen-feature panels, consistent with NCM's 98.44\% (ViT) and 99.71\% (DINOv3) and with linear probing reaching 92.00\% and 93.72\%. On Pet, the frozen embeddings form compact, clearly separated groups under LP and NCM; the LP heads reach 81.15\% (ViT) and 75.90\% (DINOv3), while NCM reaches 91.48\% and 93.69\% on the same features, so the gap is in how the classifier uses the representation rather than in the representation itself. The DINOv3 full-fine-tuning panel is the exception: its embeddings form a single unstructured blob, matching the 46.59\% test accuracy. This is the representation-level explanation for why the training-free baseline is competitive: the frozen features are already close to separable, and the prototype rule only has to place boundaries between well-separated clusters.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.96\linewidth]{fig_tsne_vit.png}
 \caption{t-SNE projections of ViT-B/16 validation CLS embeddings. The frozen-feature panels (LP and NCM) already show separable Pet clusters even though the LP head itself is weak. Each panel uses 600 samples, perplexity 30, and seed 42.}
@@ -434,6 +450,7 @@ Figures~\ref{fig:tsne_vit} and~\ref{fig:tsne_dino} compare t-SNE projections of 
 \end{figure}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.96\linewidth]{fig_tsne_dino_v3.png}
 \caption{t-SNE projections of DINOv3-B/16 validation CLS embeddings. Frozen NCM and LP features form compact clusters even on Pet; the full-fine-tuning panel on Pet is unstructured, consistent with its poor accuracy.}
@@ -444,6 +461,7 @@ Figures~\ref{fig:tsne_vit} and~\ref{fig:tsne_dino} compare t-SNE projections of 
 Figure~\ref{fig:gradcam} shows Grad-CAM maps for full fine-tuning and linear probing on both datasets. ViT maps are localized on petals, faces, and object parts. DINOv3 maps are broader and more object-centric. On the ViT examples, linear probing spreads attention more than full fine-tuning, while DINOv3 maps remain broad in both settings. These are qualitative examples from correctly classified validation images; they are intended to show where the model looks, not to provide a quantitative localization score. As noted in Section~\ref{sec:method}, DINOv3 uses the penultimate block because the final block's patch-token gradients vanish when the classifier reads only the CLS token. NCM has no gradients and therefore no Grad-CAM.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.96\linewidth]{fig_gradcam.png}
 \caption{Grad-CAM on held-out validation images. Rows are backbones and columns are dataset/method pairs. ViT maps come from the final block; DINOv3 maps come from the penultimate block.}
@@ -454,12 +472,14 @@ Figure~\ref{fig:gradcam} shows Grad-CAM maps for full fine-tuning and linear pro
 Figure~\ref{fig:per_class} shows the distribution of per-class F1 over all classes. On Flowers102, NCM has the highest medians and the tightest boxes for both backbones; among the trained methods, full fine-tuning has the highest medians and linear probing the lowest (macro F1 90.33\% for ViT and 92.50\% for DINOv3), with a longer lower tail. On Pet, NCM again has the highest medians, the trained methods have wider tails, and DINOv3 full fine-tuning is the weakest configuration (median 0.47, macro F1 45.98\%). The figure confirms that the best aggregate scores are not hiding a small number of catastrophic classes, while also showing how severe the failure of full DINOv3 fine-tuning is on Pet.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.96\linewidth]{fig_per_class_f1.png}
 \caption{Per-class F1 distributions. Each pair of boxes compares ViT-B/16 and DINOv3-B/16 for the same method. Whiskers extend to the non-outlier range; outliers are omitted for readability.}
 \label{fig:per_class}
 \end{figure}
 
+\color{black}
 \section{Discussion}
 \label{sec:discussion}
 
@@ -513,11 +533,13 @@ Natural extensions include:
 \label{sec:conclusion}
 We developed reproducible ViT and DINOv3 pipelines and compared full fine-tuning, linear probing, LoRA, BitFit, and NCM on Flowers102 and Oxford-IIIT Pet with five and ten images per class, respectively. The results support a simple practical recommendation for the low-label regime. Start with a strong frozen representation and a training-free prototype classifier: NCM is the most accurate method on all four dataset--backbone combinations, reaching 98.44--99.71\% on Flowers102 and 91.48--93.69\% on Pet at zero trainable parameters. With 20 epochs, full fine-tuning and LoRA recover competitive accuracy on Flowers102 (96.39--97.01\%) and full fine-tuning reaches 88.10\% on ViT/Pet, but full DINOv3 fine-tuning overfits the ten-shot Pet training set (46.59\%). LoRA is the best trained method on DINOv3/Pet (84.80\%) and is within 1.5 points of full fine-tuning on ViT/Pet. The central lesson is that, in this regime, the choice of frozen representation and the regularisation of the classifier matter more than the raw number of trainable parameters.
 
-\section{Qualitative Predictions on Hand-Selected Images}
+\section{\textcolor{red}{Qualitative Predictions on Hand-Selected Images}}
 \label{sec:qualitative}
+\color{red}
 As an end-to-end sanity check, we ran every DINOv3 adaptation result on a small set of hand-selected images from \texttt{test\_folder}. These images are not part of the training, validation, or test splits used above; they were collected separately for a qualitative demonstration. Figures~\ref{fig:test_flowers} and~\ref{fig:test_pet} show the images, and Tables~\ref{tab:test_flowers} and~\ref{tab:test_pet} list the top-1 prediction of each method. Correct predictions are shown in black and incorrect predictions in red.
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.95\linewidth]{test_strip_flowers102.png}
 \caption{Hand-selected Flowers102 test images used for the qualitative check.}
@@ -525,8 +547,10 @@ As an end-to-end sanity check, we ran every DINOv3 adaptation result on a small 
 \end{figure}
 
 \begin{table}[!htbp]
+\color{red}
 \caption{Top-1 predictions on the hand-selected Flowers102 images. Incorrect predictions are in red.}
 \label{tab:test_flowers}
+\color{black}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -544,6 +568,7 @@ As an end-to-end sanity check, we ran every DINOv3 adaptation result on a small 
 \end{table}
 
 \begin{figure}[!htbp]
+\color{red}
 \centering
 \includegraphics[width=0.95\linewidth]{test_strip_oxfordiiitpet.png}
 \caption{Hand-selected Oxford-IIIT Pet test images used for the qualitative check.}
@@ -551,8 +576,10 @@ As an end-to-end sanity check, we ran every DINOv3 adaptation result on a small 
 \end{figure}
 
 \begin{table}[!htbp]
+\color{red}
 \caption{Top-1 predictions on the hand-selected Oxford-IIIT Pet images. Incorrect predictions are in red.}
 \label{tab:test_pet}
+\color{black}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -570,6 +597,7 @@ As an end-to-end sanity check, we ran every DINOv3 adaptation result on a small 
 \end{tabular}}
 \end{table}
 
+\color{black}
 \appendices
 
 \clearpage
@@ -637,7 +665,7 @@ Each run directory contains \texttt{metrics.json}, \texttt{predictions.npz}, \te
 \end{sloppypar}
 
 \section*{Acknowledgements}
-The authors thank the course staff of CS 6350 (TPA-17) and the providers of the Flowers102 and Oxford-IIIT Pet datasets. Pretrained ViT and DINOv3 checkpoints were obtained from Google/Hugging Face and Meta/\texttt{timm}, respectively. Experiments were run on an NVIDIA RTX PRO 4000 Blackwell GPU. The implementation uses PyTorch, PyTorch Lightning, Hugging Face Transformers, PEFT, \texttt{timm}, and scikit-learn.
+The authors thank the TAs CS 6350 (TPA-17). Pretrained ViT and DINOv3 checkpoints were obtained from Google/Hugging Face and Meta/\texttt{timm}, respectively. Experiments were run on an NVIDIA RTX PRO 4000 Blackwell GPU. The implementation uses PyTorch, PyTorch Lightning, Hugging Face Transformers, PEFT, \texttt{timm}, and scikit-learn.
 
 \begin{thebibliography}{11}
 

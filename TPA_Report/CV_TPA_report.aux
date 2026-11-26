@@ -20,10 +20,10 @@
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Datasets and split configuration. Pet's validation set is carved from the official test split because no official validation split exists.}}{3}{table.1}\protected@file@percent }
 \newlabel{tab:datasets}{{I}{3}{Datasets and split configuration. Pet's validation set is carved from the official test split because no official validation split exists}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Models}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}\textcolor {red}{Adaptation Strategies}}{3}{subsection.3.4}\protected@file@percent }
 \citation{hu2022lora}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Six of the 102 Flowers102 classes. The official training split contains ten images per class; each run uses a deterministic five-image subset per class.}}{4}{figure.2}\protected@file@percent }
 \newlabel{fig:flowers}{{2}{4}{Six of the 102 Flowers102 classes. The official training split contains ten images per class; each run uses a deterministic five-image subset per class}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Adaptation Strategies}{4}{subsection.3.4}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Yes/no summary of the five strategies. ``Yes'' marks components that the optimizer updates (NCM computes class prototypes instead); ``No'' marks frozen or unused components. ``Backbone biases'' excludes the classifier head, and parameter ranges span both backbones and datasets.}}{4}{table.2}\protected@file@percent }
 \newlabel{tab:strategies}{{II}{4}{Yes/no summary of the five strategies. ``Yes'' marks components that the optimizer updates (NCM computes class prototypes instead); ``No'' marks frozen or unused components. ``Backbone biases'' excludes the classifier head, and parameter ranges span both backbones and datasets}{table.2}{}}
 \citation{zaken2022bitfit}
@@ -32,17 +32,17 @@
 \newlabel{fig:pet}{{3}{5}{Six of the 37 Oxford-IIIT Pet breeds. Visually similar breeds and cat/dog confusion make Pet substantially harder than Flowers102 for frozen features}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Training Configuration}{5}{subsection.3.5}\protected@file@percent }
 \citation{vandermaaten2008tsne}
+\citation{selvaraju2017gradcam}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Which parameters move under each adaptation strategy. Blue denotes trainable parameters, grey frozen parameters, orange LoRA adapters, green bias terms, and yellow training-free prototypes. NCM does not use the linear head for classification.}}{6}{figure.4}\protected@file@percent }
 \newlabel{fig:methods}{{4}{6}{Which parameters move under each adaptation strategy. Blue denotes trainable parameters, grey frozen parameters, orange LoRA adapters, green bias terms, and yellow training-free prototypes. NCM does not use the linear head for classification}{figure.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Trainable parameter budget. Percentages are relative to the full backbone-plus-head model for the corresponding dataset.}}{6}{table.3}\protected@file@percent }
 \newlabel{tab:params}{{III}{6}{Trainable parameter budget. Percentages are relative to the full backbone-plus-head model for the corresponding dataset}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Evaluation Protocol}{6}{subsection.3.6}\protected@file@percent }
-\citation{selvaraju2017gradcam}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Training configuration shared by the four trained methods. NCM has no optimizer and no epochs.}}{7}{table.4}\protected@file@percent }
 \newlabel{tab:config}{{IV}{7}{Training configuration shared by the four trained methods. NCM has no optimizer and no epochs}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Reproducibility}{7}{subsection.3.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{7}{section.4}\protected@file@percent }
-\newlabel{sec:results}{{IV}{7}{Results}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}\textcolor {red}{Results}}{7}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{IV}{7}{\textcolor {red}{Results}}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Overall Comparison}{7}{subsection.4.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces ViT-B/16 results on the held-out test splits. Bold marks the best value in that column for the dataset within this backbone. Params, time, and GPU memory are not ranked.}}{8}{table.5}\protected@file@percent }
 \newlabel{tab:vit_results}{{V}{8}{ViT-B/16 results on the held-out test splits. Bold marks the best value in that column for the dataset within this backbone. Params, time, and GPU memory are not ranked}{table.5}{}}
@@ -85,8 +85,8 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Future Work}{16}{subsection.5.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{16}{section.6}\protected@file@percent }
 \newlabel{sec:conclusion}{{VI}{16}{Conclusion}{section.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Qualitative Predictions on Hand-Selected Images}{16}{section.7}\protected@file@percent }
-\newlabel{sec:qualitative}{{VII}{16}{Qualitative Predictions on Hand-Selected Images}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}\textcolor {red}{Qualitative Predictions on Hand-Selected Images}}{16}{section.7}\protected@file@percent }
+\newlabel{sec:qualitative}{{VII}{16}{\textcolor {red}{Qualitative Predictions on Hand-Selected Images}}{section.7}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Hand-selected Flowers102 test images used for the qualitative check.}}{17}{figure.16}\protected@file@percent }
 \newlabel{fig:test_flowers}{{16}{17}{Hand-selected Flowers102 test images used for the qualitative check}{figure.16}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Top-1 predictions on the hand-selected Flowers102 images. Incorrect predictions are in red.}}{17}{table.7}\protected@file@percent }

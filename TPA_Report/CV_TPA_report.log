@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  20 NOV 2026 20:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  26 NOV 2026 21:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -445,91 +445,88 @@ Underfull \hbox (badness 10000) in paragraph at lines 151--152
 []\OT1/ptm/b/n/11 (+20) Preprocessing and aug-men-ta-tion. \OT1/ptm/m/n/11 (+20) ViT uses the Hug-ging Face im-age pro-ces-sor for
  []
 
-[2]
-Underfull \vbox (badness 1377) has occurred while \output is active []
-
- [3 <./figures/fig_pipeline_diagram.pdf>] [4 <./figures/fig_flowers_samples.png>]
+[2] [3 <./figures/fig_pipeline_diagram.pdf>] [4 <./figures/fig_flowers_samples.png>]
 <figures/fig_methods.png, id=246, 417.7206pt x 186.9384pt>
 File: figures/fig_methods.png Graphic file (type png)
 <use figures/fig_methods.png>
-Package pdftex.def Info: figures/fig_methods.png  used on input line 206.
+Package pdftex.def Info: figures/fig_methods.png  used on input line 209.
 (pdftex.def)             Requested size: 492.65503pt x 220.4713pt.
  [5 <./figures/fig_pet_samples.png>] [6 <./figures/fig_methods.png>]
-<figures/fig_accuracy_bars.png, id=275, 501.7947pt x 191.0337pt>
+<figures/fig_accuracy_bars.png, id=276, 501.7947pt x 191.0337pt>
 File: figures/fig_accuracy_bars.png Graphic file (type png)
 <use figures/fig_accuracy_bars.png>
-Package pdftex.def Info: figures/fig_accuracy_bars.png  used on input line 359.
+Package pdftex.def Info: figures/fig_accuracy_bars.png  used on input line 368.
 (pdftex.def)             Requested size: 492.65503pt x 187.55861pt.
  [7] [8]
 <figures/fig_loss_vit_flowers102.png, id=303, 515.526pt x 240.9pt>
 File: figures/fig_loss_vit_flowers102.png Graphic file (type png)
 <use figures/fig_loss_vit_flowers102.png>
-Package pdftex.def Info: figures/fig_loss_vit_flowers102.png  used on input line 377.
+Package pdftex.def Info: figures/fig_loss_vit_flowers102.png  used on input line 387.
 (pdftex.def)             Requested size: 492.65503pt x 230.2211pt.
 <figures/fig_loss_vit_oxfordiiitpet.png, id=304, 515.526pt x 240.9pt>
 File: figures/fig_loss_vit_oxfordiiitpet.png Graphic file (type png)
 <use figures/fig_loss_vit_oxfordiiitpet.png>
-Package pdftex.def Info: figures/fig_loss_vit_oxfordiiitpet.png  used on input line 384.
+Package pdftex.def Info: figures/fig_loss_vit_oxfordiiitpet.png  used on input line 395.
 (pdftex.def)             Requested size: 492.65503pt x 230.2211pt.
 <figures/fig_loss_dino_v3_flowers102.png, id=305, 515.526pt x 240.9pt>
 File: figures/fig_loss_dino_v3_flowers102.png Graphic file (type png)
 <use figures/fig_loss_dino_v3_flowers102.png>
-Package pdftex.def Info: figures/fig_loss_dino_v3_flowers102.png  used on input line 391.
+Package pdftex.def Info: figures/fig_loss_dino_v3_flowers102.png  used on input line 403.
 (pdftex.def)             Requested size: 492.65503pt x 230.2211pt.
 <figures/fig_loss_dino_v3_oxfordiiitpet.png, id=306, 515.526pt x 240.9pt>
 File: figures/fig_loss_dino_v3_oxfordiiitpet.png Graphic file (type png)
 <use figures/fig_loss_dino_v3_oxfordiiitpet.png>
-Package pdftex.def Info: figures/fig_loss_dino_v3_oxfordiiitpet.png  used on input line 398.
+Package pdftex.def Info: figures/fig_loss_dino_v3_oxfordiiitpet.png  used on input line 411.
 (pdftex.def)             Requested size: 492.65503pt x 230.2211pt.
  [9 <./figures/fig_accuracy_bars.png> <./figures/fig_loss_vit_flowers102.png>]
 <figures/fig_efficiency.png, id=314, 500.8311pt x 313.8927pt>
 File: figures/fig_efficiency.png Graphic file (type png)
 <use figures/fig_efficiency.png>
-Package pdftex.def Info: figures/fig_efficiency.png  used on input line 408.
+Package pdftex.def Info: figures/fig_efficiency.png  used on input line 422.
 (pdftex.def)             Requested size: 503.13927pt x 315.34796pt.
  [10 <./figures/fig_loss_vit_oxfordiiitpet.png> <./figures/fig_loss_dino_v3_flowers102.png>] [11 <./figures/fig_loss_dino_v3_oxfordiiitpet.png> <./figures/fig_efficiency.png>]
 <figures/fig_confusion.png, id=330, 444.2196pt x 283.2984pt>
 File: figures/fig_confusion.png Graphic file (type png)
 <use figures/fig_confusion.png>
-Package pdftex.def Info: figures/fig_confusion.png  used on input line 421.
+Package pdftex.def Info: figures/fig_confusion.png  used on input line 436.
 (pdftex.def)             Requested size: 492.65503pt x 314.20557pt.
 <figures/fig_tsne_vit.png, id=333, 530.4618pt x 212.4738pt>
 File: figures/fig_tsne_vit.png Graphic file (type png)
 <use figures/fig_tsne_vit.png>
-Package pdftex.def Info: figures/fig_tsne_vit.png  used on input line 431.
+Package pdftex.def Info: figures/fig_tsne_vit.png  used on input line 447.
 (pdftex.def)             Requested size: 503.13927pt x 201.5377pt.
 <figures/fig_tsne_dino_v3.png, id=334, 530.4618pt x 212.4738pt>
 File: figures/fig_tsne_dino_v3.png Graphic file (type png)
 <use figures/fig_tsne_dino_v3.png>
-Package pdftex.def Info: figures/fig_tsne_dino_v3.png  used on input line 438.
+Package pdftex.def Info: figures/fig_tsne_dino_v3.png  used on input line 455.
 (pdftex.def)             Requested size: 503.13927pt x 201.5377pt.
  [12 <./figures/fig_confusion.png>]
 <figures/fig_gradcam.png, id=346, 507.0945pt x 227.6505pt>
 File: figures/fig_gradcam.png Graphic file (type png)
 <use figures/fig_gradcam.png>
-Package pdftex.def Info: figures/fig_gradcam.png  used on input line 448.
+Package pdftex.def Info: figures/fig_gradcam.png  used on input line 466.
 (pdftex.def)             Requested size: 503.13927pt x 225.8853pt.
  [13 <./figures/fig_tsne_vit.png> <./figures/fig_tsne_dino_v3.png>]
 <figures/fig_per_class_f1.png, id=357, 501.7947pt x 205.4877pt>
 File: figures/fig_per_class_f1.png Graphic file (type png)
 <use figures/fig_per_class_f1.png>
-Package pdftex.def Info: figures/fig_per_class_f1.png  used on input line 458.
+Package pdftex.def Info: figures/fig_per_class_f1.png  used on input line 477.
 (pdftex.def)             Requested size: 503.13927pt x 206.04216pt.
  [14 <./figures/fig_gradcam.png> <./figures/fig_per_class_f1.png>] [15]
 <figures/test_strip_flowers102.png, id=378, 1236.62pt x 285.065pt>
 File: figures/test_strip_flowers102.png Graphic file (type png)
 <use figures/test_strip_flowers102.png>
-Package pdftex.def Info: figures/test_strip_flowers102.png  used on input line 522.
+Package pdftex.def Info: figures/test_strip_flowers102.png  used on input line 544.
 (pdftex.def)             Requested size: 497.89316pt x 114.77213pt.
 <figures/test_strip_oxfordiiitpet.png, id=379, 1209.51875pt x 259.97125pt>
 File: figures/test_strip_oxfordiiitpet.png Graphic file (type png)
 <use figures/test_strip_oxfordiiitpet.png>
-Package pdftex.def Info: figures/test_strip_oxfordiiitpet.png  used on input line 548.
+Package pdftex.def Info: figures/test_strip_oxfordiiitpet.png  used on input line 573.
 (pdftex.def)             Requested size: 497.89316pt x 107.01732pt.
  [16] [17 <./figures/test_strip_flowers102.png (PNG copy)> <./figures/test_strip_oxfordiiitpet.png (PNG copy)>] [18
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 636--637
+Underfull \hbox (badness 10000) in paragraph at lines 664--665
 []\OT1/ptm/m/n/11 (+20) Each run di-rec-tory con-tains \OT1/pcr/m/n/11 metrics.json\OT1/ptm/m/n/11 (+20) , \OT1/pcr/m/n/11 predictions.npz\OT1/ptm/m/n/11 (+20) , \OT1/pcr/m/n/11 per_class_f1.csv\OT1/ptm/m/n/11 (+20) ,
  []
 
@@ -546,13 +543,13 @@ Package rerunfilecheck Info: File `CV_TPA_report.out' has not changed.
 Here is how much of TeX's memory you used:
  13450 strings out of 469040
  213285 string characters out of 5457101
- 696288 words of memory out of 5000000
+ 696314 words of memory out of 5000000
  41974 multiletter control sequences out of 15000+600000
  689114 words of font info for 342 fonts, out of 8000000 for 9000
  18 hyphenation exceptions out of 8191
- 74i,11n,79p,1226b,554s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,11n,79p,1226b,556s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/nitish/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on CV_TPA_report.pdf (19 pages, 11355891 bytes).
+Output written on CV_TPA_report.pdf (19 pages, 11356042 bytes).
 PDF statistics:
  501 PDF objects out of 1000 (max. 8388607)
  399 compressed objects within 4 object streams

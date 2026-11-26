@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Optional
@@ -30,12 +31,18 @@ def processor_stats(image_processor) -> tuple[tuple[float, ...], tuple[float, ..
     return tuple(float(value) for value in mean), tuple(float(value) for value in std)
 
 
-class Flowers102FewShot(Dataset):
-    """Oxford Flowers102 formatted for ``ViTClassifier``.
+def _class_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", name.lower().replace("?", "")).strip("_")
 
-    The official training split contains 10 images per class. ``shots_per_class``
-    subsamples it deterministically (the same seed always yields the same indices).
-    Validation and test always use their complete official splits.
+
+class Flowers102FewShot(Dataset):
+    """Oxford Flowers102 loaded with ``ImageFolder`` from ``data/flowers-102``.
+
+    Expects the ``ImageFolder`` layout
+    ``data/flowers-102/{train,val,test}/<class>/*.jpg``. ``shots_per_class``
+    subsamples the training split deterministically (the same seed always
+    yields the same indices); validation and test always use their complete
+    official splits.
     """
 
     _SPLITS = {"train": "train", "val": "val", "validation": "val", "test": "test"}
@@ -48,7 +55,6 @@ class Flowers102FewShot(Dataset):
         seed: int = 42,
         model_name: str = "google/vit-base-patch16-224",
         image_processor=None,
-        download: bool = True,
         augment: bool = False,
     ):
         if split not in self._SPLITS:
@@ -56,39 +62,39 @@ class Flowers102FewShot(Dataset):
         if shots_per_class is not None and shots_per_class < 1:
             raise ValueError("shots_per_class must be a positive integer or None")
 
-        self.dataset = Flowers102(
-            root=str(root),
-            split=self._SPLITS[split],
-            download=download,
-        )
+        self.split = self._SPLITS[split]
+        self.dataset = ImageFolder(str(Path(root) / "flowers-102" / self.split))
+        canonical = {
+            _class_slug(name): index for index, name in enumerate(Flowers102.classes)
+        }
+        self._label_map = [canonical[name] for name in self.dataset.classes]
         self.image_processor = image_processor or AutoImageProcessor.from_pretrained(model_name)
-        self.indices = list(range(len(self.dataset)))
-
-        if shots_per_class is not None and self._SPLITS[split] == "train":
-            by_class: dict[int, list[int]] = defaultdict(list)
-            for index, label in enumerate(self._all_labels()):
-                by_class[int(label)].append(index)
-            for label, label_indices in sorted(by_class.items()):
-                if len(label_indices) < shots_per_class:
-                    raise ValueError(
-                        f"class {label} only has {len(label_indices)} training images, "
-                        f"requested {shots_per_class}"
-                    )
-            generator = torch.Generator().manual_seed(seed)
-            selected: list[int] = []
-            for label in sorted(by_class):
-                label_indices = by_class[label]
-                order = torch.randperm(len(label_indices), generator=generator).tolist()
-                selected.extend(label_indices[position] for position in order[:shots_per_class])
-            self.indices = sorted(selected)
-
+        self.indices = self._build_indices(shots_per_class, seed)
         self.transform = self._build_augmentation() if augment else None
 
     def _all_labels(self) -> list[int]:
-        labels = getattr(self.dataset, "_labels", None)
-        if labels is None or len(labels) != len(self.dataset):
-            labels = [int(self.dataset[index][1]) for index in range(len(self.dataset))]
-        return [int(label) for label in labels]
+        return [self._label_map[int(label)] for label in self.dataset.targets]
+
+    def _build_indices(self, shots_per_class: Optional[int], seed: int) -> list[int]:
+        if self.split != "train" or shots_per_class is None:
+            return list(range(len(self.dataset)))
+
+        by_class: dict[int, list[int]] = defaultdict(list)
+        for index, label in enumerate(self._all_labels()):
+            by_class[int(label)].append(index)
+
+        generator = torch.Generator().manual_seed(seed)
+        selected: list[int] = []
+        for label in sorted(by_class):
+            label_indices = by_class[label]
+            if len(label_indices) < shots_per_class:
+                raise ValueError(
+                    f"class {label} only has {len(label_indices)} training images, "
+                    f"requested {shots_per_class}"
+                )
+            order = torch.randperm(len(label_indices), generator=generator).tolist()
+            selected.extend(label_indices[position] for position in order[:shots_per_class])
+        return sorted(selected)
 
     def _build_augmentation(self) -> transforms.Compose:
         size = processor_size(self.image_processor)
@@ -119,7 +125,7 @@ class Flowers102FewShot(Dataset):
             pixel_values = self.image_processor(images=image, return_tensors="pt")["pixel_values"][0]
         return {
             "pixel_values": pixel_values,
-            "labels": torch.tensor(int(label), dtype=torch.long),
+            "labels": torch.tensor(self._label_map[int(label)], dtype=torch.long),
         }
 
 
@@ -267,7 +273,6 @@ def build_datasets(cfg: Config):
         return processor, train, train_eval, val, test
 
     common["root"] = str(root)
-    common["download"] = True
     train = Flowers102FewShot(
         split="train", shots_per_class=cfg.shots_per_class, augment=True, **common
     )
